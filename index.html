@@ -52,6 +52,7 @@ button{font:bold 14px Arial;padding:8px 18px;border:1px solid #888;background:li
 button[disabled]{opacity:.45;cursor:wait}
 .err{color:#c00;font-weight:bold;margin-top:8px;min-height:1em}
 .hint{font-size:13px;color:#555;margin:0 0 6px}
+.hint.note{margin:8px 0 0;font-style:italic}
 .info{background:#fff;border:1px solid #ccc;padding:12px 14px;margin:14px 0;line-height:1.55}
 .info h3{margin:14px 0 6px;color:var(--red);font-size:16px}
 .info h3:first-child{margin-top:0}
@@ -106,12 +107,12 @@ button[disabled]{opacity:.45;cursor:wait}
 
     <div id="rest">
     <div class="row"><div class="lab">Алкоголь</div><div class="ctl">
-      <div class="hint">Из алкоголя мы планируем только игристое. Если вы предпочитаете что-то другое, возьмите с собой на своё усмотрение.</div>
       <div class="opts">
         <label><input type="radio" name="drink" value="Тусить"> Да, планирую жостко тусить</label>
         <label><input type="radio" name="drink" value="Бокальчик"> Бокальчик для блеска глаз</label>
         <label><input type="radio" name="drink" value="ЗОЖ"> Я ЗОЖ</label>
       </div>
+      <div class="hint note">Примечание: из алкоголя мы планируем только игристое. Если вы предпочитаете что-то другое, возьмите с собой на своё усмотрение.</div>
     </div></div>
 
     <div class="row"><div class="lab">Горячее</div><div class="ctl"><div class="opts">
