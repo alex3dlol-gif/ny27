@@ -22,41 +22,32 @@ def tg(text):
     urllib.request.urlopen(f"https://api.telegram.org/bot{TG}/sendMessage", data, timeout=30).read()
 
 
+DRINK = {"Тусить": "буду жостко тусить", "Бокальчик": "бокальчик для блеска глаз", "ЗОЖ": "я ЗОЖ"}
+
+
 def human(d):
     t = f"{d['name']}: {d['come']}"
-    if d["come"] != "Не смогу":
-        t += f", человек: {d.get('people', 1)}\nПьёт: {d.get('drink')}"
-        if d.get("alc"): t += " — " + ", ".join(d["alc"])
-        if d.get("strong"): t += " (" + ", ".join(d["strong"]) + ")"
-        if d.get("soft"): t += " — " + ", ".join(d["soft"])
-        t += "\nЕда: " + ", ".join(d.get("food", []))
-        if d.get("noeat"): t += f"\nНе ест: {d['noeat']}"
-        if d.get("comment"): t += f"\nКоммент: {d['comment']}"
+    if d["come"] != "Нет":
+        t += f"\nАлкоголь: {DRINK.get(d.get('drink'), d.get('drink'))}"
+        food = d.get("food")
+        t += "\nГорячее: " + (food if isinstance(food, str) else ", ".join(food or []))
     return t
 
 
 def summary(ans):
     from collections import Counter
-    go = [d for d in ans.values() if d["come"] != "Не смогу"]
-    no = [d["name"] for d in ans.values() if d["come"] == "Не смогу"]
-    ppl = sum(int(d.get("people", 1)) for d in go)
-    alc, strong, soft, food = Counter(), Counter(), Counter(), Counter()
-    drink = Counter(d.get("drink") for d in go)
-    for d in go:
-        alc.update(d.get("alc", [])); strong.update(d.get("strong", []))
-        soft.update(d.get("soft", [])); food.update(d.get("food", []))
+    ans = {k: d for k, d in ans.items() if d["come"] == "Нет" or d.get("drink") in DRINK}
+    go = [d for d in ans.values() if d["come"] != "Нет"]
+    no = [d["name"] for d in ans.values() if d["come"] == "Нет"]
+    drink = Counter(DRINK.get(d.get("drink"), d.get("drink")) for d in go)
+    food = Counter(d["food"] for d in go if isinstance(d.get("food"), str))
     fmt = lambda c: ", ".join(f"{k} {v}" for k, v in c.most_common()) or "—"
     lines = [
-        f"📊 ИТОГО: анкет {len(ans)}, придут {len(go)} (людей {ppl})",
-        f"Пьют: да {drink['Да']}, немного {drink['Немного']}, нет {drink['Нет']}",
-        f"🍺 {fmt(alc)}",
+        f"📊 ИТОГО: анкет {len(ans)}, придут {len(go)}",
+        f"🥂 {fmt(drink)}",
+        f"🍖 мясо {food['Мясо']}, рыба {food['Рыба']}, оба ок {food['Оба ок']}",
+        "Придут: " + ", ".join(d["name"] + (" (позже)" if d["come"] == "Позже" else "") for d in go),
     ]
-    if strong: lines.append(f"🥃 крепкое: {fmt(strong)}")
-    if soft: lines.append(f"🧃 {fmt(soft)}")
-    lines.append(f"🍽 {fmt(food)}")
-    noeat = [f"{d['name']}: {d['noeat']}" for d in go if d.get("noeat")]
-    if noeat: lines.append("⚠️ Не едят: " + "; ".join(noeat))
-    lines.append("Придут: " + ", ".join(f"{d['name']}" + (f" +{int(d.get('people',1))-1}" if int(d.get('people',1)) > 1 else "") for d in go))
     if no: lines.append("Не смогут: " + ", ".join(no))
     return "\n".join(lines)
 
@@ -107,7 +98,7 @@ if PTOPIC:
             name = str(p.get("name") or "Аноним")[:40]
             if name.lower().startswith("test-"):
                 continue
-            keep = {k: p[k] for k in ("t", "name", "text", "come", "people", "drink", "alc", "strong", "soft", "food") if k in p}
+            keep = {k: p[k] for k in ("t", "name", "text", "come", "drink", "food") if k in p}
             if p["t"] == "post":
                 keep["text"] = str(keep.get("text", ""))[:1000]
                 if not keep["text"].strip():

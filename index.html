@@ -51,6 +51,14 @@ textarea{min-height:70px;resize:vertical}
 button{font:bold 14px Arial;padding:8px 18px;border:1px solid #888;background:linear-gradient(#fafafa,#ddd);cursor:pointer}
 button[disabled]{opacity:.45;cursor:wait}
 .err{color:#c00;font-weight:bold;margin-top:8px;min-height:1em}
+.hint{font-size:13px;color:#555;margin:0 0 6px}
+.info{background:#fff;border:1px solid #ccc;padding:12px 14px;margin:14px 0;line-height:1.55}
+.info h3{margin:14px 0 6px;color:var(--red);font-size:16px}
+.info h3:first-child{margin-top:0}
+.info p{margin:0 0 8px}
+.info ul{margin:0 0 8px;padding-left:20px}
+.info .bye{margin-top:14px;font-weight:bold}
+.info .sign{text-align:right;color:var(--name);font-weight:bold}
 .donebar{display:flex;align-items:center;gap:10px;background:var(--post);border:1px solid #bbb;padding:8px 10px;margin:14px 0;font-weight:bold}
 .donebar img{width:38px;height:auto;animation:spin 6s linear infinite}
 .donebar a{font-weight:normal}
@@ -73,10 +81,10 @@ button[disabled]{opacity:.45;cursor:wait}
   <div class="post op">
     <div class="pic"><img src="troll.png" alt=""></div>
     <div class="ph"><span class="subj">Новый год</span> <span class="nm">ОП</span> <span class="no">№0</span></div>
-    <div class="body"><span class="gt">&gt;31 декабря</span>
-<span class="gt">&gt;у меня</span>
+    <div class="body"><span class="gt">&gt;31 декабря, сбор в 21:00</span>
+<span class="gt">&gt;Домик Оли и Санька</span>
 
-Тайный Санта: купи физический подарочный сертификат на 1000 ₽ (только не Золотое Яблоко) и принеси с собой. Все сертификаты кидаем в мешок, потом каждый вытягивает случайный.</div>
+Встречаем Новый год вместе. Отметьтесь в анкете ниже, чтобы мы знали, на кого рассчитывать, а подробности про дресс-код и подарки — сразу под ней.</div>
     <div class="clr"></div>
   </div>
 
@@ -98,63 +106,45 @@ button[disabled]{opacity:.45;cursor:wait}
     </div></div></div>
 
     <div id="rest">
-    <div class="row"><div class="lab">Сколько вас</div><div class="ctl">
-      <input type="number" name="people" min="1" max="9" value="1" inputmode="numeric" style="max-width:90px">
-    </div></div>
-
-    <div class="row"><div class="lab">Пить будешь?</div><div class="ctl">
+    <div class="row"><div class="lab">Алкоголь</div><div class="ctl">
+      <div class="hint">Из алкоголя мы берём только игристое. Если хочется чего-то другого — приносите своё.</div>
       <div class="opts">
-        <label><input type="radio" name="drink" value="Да"> Да</label>
-        <label><input type="radio" name="drink" value="Нет"> Нет</label>
-      </div>
-      <div class="sub" id="alc">
-        <div class="opts">
-          <label><input type="checkbox" name="alc" value="Пиво"> Пиво</label>
-          <label><input type="checkbox" name="alc" value="Вино"> Вино</label>
-          <label><input type="checkbox" name="alc" value="Шампанское"> Шампанское</label>
-          <label><input type="checkbox" name="alc" value="Крепкое" id="strongCb"> Крепкое</label>
-        </div>
-        <div class="sub" id="strong" style="border-color:var(--red)">
-          <div class="opts">
-            <label><input type="checkbox" name="strong" value="Водка"> Водка</label>
-            <label><input type="checkbox" name="strong" value="Виски"> Виски</label>
-            <label><input type="checkbox" name="strong" value="Коньяк"> Коньяк</label>
-            <label><input type="checkbox" name="strong" value="Ром"> Ром</label>
-            <label><input type="checkbox" name="strong" value="Текила"> Текила</label>
-            <label><input type="checkbox" name="strong" value="Любое"> Любое</label>
-          </div>
-        </div>
-      </div>
-      <div class="sub" id="soft">
-        <div class="opts">
-          <label><input type="checkbox" name="soft" value="Сок"> Сок</label>
-          <label><input type="checkbox" name="soft" value="Газировка"> Газировка</label>
-          <label><input type="checkbox" name="soft" value="Чай"> Чай</label>
-        </div>
+        <label><input type="radio" name="drink" value="Тусить"> Да, планирую жостко тусить</label>
+        <label><input type="radio" name="drink" value="Бокальчик"> Бокальчик для блеска глаз</label>
+        <label><input type="radio" name="drink" value="ЗОЖ"> Я ЗОЖ</label>
       </div>
     </div></div>
 
-    <div class="row"><div class="lab">Еда</div><div class="ctl">
-      <div class="opts">
-        <label><input type="checkbox" name="food" value="Оливье"> Оливье</label>
-        <label><input type="checkbox" name="food" value="Шуба"> Шуба</label>
-        <label><input type="checkbox" name="food" value="Мясо"> Мясо</label>
-        <label><input type="checkbox" name="food" value="Курица"> Курица</label>
-        <label><input type="checkbox" name="food" value="Нарезка"> Нарезка</label>
-        <label><input type="checkbox" name="food" value="Пицца"> Пицца</label>
-        <label><input type="checkbox" name="food" value="Роллы"> Роллы</label>
-        <label><input type="checkbox" name="food" value="Мандарины"> Мандарины</label>
-        <label><input type="checkbox" name="food" value="Сладкое"> Сладкое</label>
-        <label><input type="checkbox" name="food" value="Без мяса"> Без мяса</label>
-        <label><input type="checkbox" name="food" value="Всё"> Всё</label>
-      </div>
-      <input type="text" name="noeat" maxlength="100" placeholder="Не ем / аллергия" style="margin-top:8px">
-    </div></div>
+    <div class="row"><div class="lab">Горячее</div><div class="ctl"><div class="opts">
+      <label><input type="radio" name="food" value="Мясо"> Мясо</label>
+      <label><input type="radio" name="food" value="Рыба"> Рыба</label>
+      <label><input type="radio" name="food" value="Оба ок"> Оба варианта ок</label>
+    </div></div></div>
     </div>
 
     <button type="submit" id="send">Отправить</button>
     <div class="err" id="err"></div>
   </form>
+  </div>
+
+  <div class="info">
+    <h3>Дресс-код</h3>
+    <p>Праздничный, нарядный. Это тот самый вечер, когда можно достать из шкафа всё самое красивое.</p>
+
+    <h3>Подарки</h3>
+    <p>В новогоднюю ночь всегда хочется подарков и маленьких чудес. Поэтому у нас будет обмен подарками: каждый приносит подарочный сертификат-карточку номиналом 1000 ₽. В конце вечера мы сложим все карточки в мешочек, и каждый вытянет одну наугад.</p>
+    <p>Зачем так: никому не нужно ломать голову, что подарить каждому, никто не останется без подарка, а сам момент, когда тянешь карточку из мешка и гадаешь, что тебе досталось, — отдельная маленькая радость вечера. Все уйдут домой с подарком.</p>
+
+    <h3>Какой нужен сертификат</h3>
+    <ul>
+      <li>пластиковая карточка, не электронный код;</li>
+      <li>номинал 1000 ₽;</li>
+      <li>любой магазин, кроме Золотого Яблока;</li>
+      <li>например: Спортмастер, Кухенленд, М.Видео, ваш любимый ресторан, книжный, кофейня — что угодно, что приятно получить.</li>
+    </ul>
+
+    <p class="bye">Мы очень вас ждём! Будет вкусная еда, конкурсы, веселье и настоящий праздник. Вы наши близкие друзья, и мы правда рады, что встретим этот Новый год с вами. По любым вопросам и предложениям пишите нам или прямо в тред.</p>
+    <p class="sign">Оля и Санёк</p>
   </div>
 
   <form class="form" id="rf" autocomplete="off">
@@ -194,14 +184,13 @@ function markup(s){
     return /^&gt;(?!&gt;)/.test(l)?`<span class="gt">${l}</span>`:l;
   }).join('\n');
 }
+const DRINK={'Тусить':'Буду жостко тусить','Бокальчик':'Бокальчик для блеска глаз','ЗОЖ':'Я ЗОЖ'};
 function formBody(p){
   if(p.come==='Нет') return 'Не приду.';
-  let lines=[p.come==='Позже'?'Приду попозже':'Приду'];
-  if(p.people>1) lines[0]+=` (нас ${p.people})`;
-  if(p.drink==='Нет') lines.push('Не пью'+(p.soft&&p.soft.length?': '+p.soft.join(', ').toLowerCase():''));
-  else if(p.alc&&p.alc.length){let a=p.alc.map(x=>x==='Крепкое'&&p.strong&&p.strong.length?p.strong.join(', '):x).join(', ');lines.push('Пью: '+a.toLowerCase());}
-  if(p.food&&p.food.length) lines.push('Ем: '+p.food.join(', ').toLowerCase());
-  return lines.map(l=>'>'+l).join('\n');
+  const l=[p.come==='Позже'?'Приду попозже':'Приду'];
+  if(p.drink) l.push(DRINK[p.drink]||p.drink);
+  if(typeof p.food==='string') l.push('Горячее: '+p.food.toLowerCase());
+  return l.map(x=>'>'+x).join('\n');
 }
 function render(){
   const list=[...posts.values()].sort((a,b)=>a.time-b.time);
@@ -219,6 +208,7 @@ function add(id,time,msg){
   let p; try{p=JSON.parse(msg)}catch(_){return false}
   if(!p||(p.t!=='post'&&p.t!=='form')) return false;
   if(p.t==='post'&&!String(p.text||'').trim()) return false;
+  if(p.t==='form'&&p.come!=='Нет'&&!DRINK[p.drink]) return false;
   if(String(p.name||'').toLowerCase().startsWith('test-')) return false;
   p.id=id; p.time=time; posts.set(id,p); return true;
 }
@@ -263,13 +253,7 @@ rf.addEventListener('submit',async e=>{
 
 /* anketa */
 const f=$('f'), err=$('err');
-function sync(){
-  const come=f.come.value, drink=f.drink.value;
-  $('rest').style.display = come==='Нет' ? 'none' : '';
-  $('alc').classList.toggle('on', drink==='Да');
-  $('soft').classList.toggle('on', drink==='Нет');
-  $('strong').classList.toggle('on', $('strongCb').checked && drink==='Да');
-}
+function sync(){ $('rest').style.display = f.come.value==='Нет' ? 'none' : ''; }
 f.addEventListener('change',sync); sync();
 function collapse(on){ f.hidden=on; $('doneBar').hidden=!on; $('send').disabled=false; }
 $('reopen').addEventListener('click',()=>collapse(false));
@@ -277,13 +261,7 @@ try{ if(localStorage.getItem('ng27_done')) collapse(true); }catch(_){}
 const vals=n=>[...f.querySelectorAll(`input[name="${n}"]:checked`)].map(x=>x.value);
 function collect(){
   const d={name:f.name.value.trim(), come:f.come.value};
-  if(d.come!=='Нет'){
-    d.people=Math.max(1,Math.min(9,parseInt(f.people.value)||1));
-    d.drink=f.drink.value;
-    if(d.drink==='Нет') d.soft=vals('soft');
-    else if(d.drink){ d.alc=vals('alc'); if(d.alc.includes('Крепкое')) d.strong=vals('strong'); }
-    d.food=vals('food'); d.noeat=f.noeat.value.trim();
-  }
+  if(d.come!=='Нет'){ d.drink=f.drink.value; d.food=f.food.value; }
   d.ts=new Date().toISOString();
   return d;
 }
@@ -291,10 +269,8 @@ function validate(d){
   if(!d.name) return 'Напиши имя';
   if(!d.come) return 'Придёшь или нет?';
   if(d.come!=='Нет'){
-    if(!d.drink) return 'Пить будешь?';
-    if(d.drink==='Да' && !d.alc.length) return 'Что пьёшь?';
-    if(d.alc && d.alc.includes('Крепкое') && !d.strong.length) return 'Какое крепкое?';
-    if(!d.food.length) return 'Отметь еду';
+    if(!d.drink) return 'Выбери вариант про алкоголь';
+    if(!d.food) return 'Мясо или рыба?';
   }
   return '';
 }
@@ -316,7 +292,7 @@ f.addEventListener('submit',async e=>{
     const r=await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:await seal(d)});
     if(!r.ok) throw 0;
   }catch(_){err.textContent='Не отправилось, попробуй ещё раз'; $('send').disabled=false; return;}
-  const pub={t:'form',name:d.name,come:d.come,people:d.people,drink:d.drink,alc:d.alc,strong:d.strong,soft:d.soft,food:d.food};
+  const pub={t:'form',name:d.name,come:d.come,drink:d.drink,food:d.food};
   try{await pubPost(pub);}catch(_){}
   try{localStorage.setItem('ng27_done','1')}catch(_){}
   collapse(true);
