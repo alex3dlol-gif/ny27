@@ -72,10 +72,12 @@ button[disabled]{opacity:.45;cursor:wait}
     <div class="pic"><img src="troll.png" alt=""></div>
     <div class="ph"><span class="subj">Новый год</span> <span class="nm">ОП</span> <span class="no">№0</span></div>
     <div class="body"><span class="gt">&gt;31 декабря</span>
-<span class="gt">&gt;у меня</span>
-Заполните анкету, чтобы я понял, сколько брать еды и бухла.</div>
+<span class="gt">&gt;у меня</span></div>
     <div class="clr"></div>
   </div>
+
+  <hr>
+  <div id="thread"><div class="empty" id="empty">Загрузка…</div></div>
 
   <div id="formBox">
   <form class="form" id="f" autocomplete="off" novalidate>
@@ -149,9 +151,6 @@ button[disabled]{opacity:.45;cursor:wait}
     <div class="err" id="err"></div>
   </form>
   </div>
-
-  <hr>
-  <div id="thread"><div class="empty" id="empty">Загрузка…</div></div>
 
   <form class="form" id="rf" autocomplete="off">
     <h2>Ответить в тред</h2>
@@ -312,6 +311,8 @@ f.addEventListener('submit',async e=>{
   const pub={t:'form',name:d.name,come:d.come,people:d.people,drink:d.drink,alc:d.alc,strong:d.strong,soft:d.soft,food:d.food};
   try{await pubPost(pub);}catch(_){}
   $('formBox').innerHTML=`<div class="ok"><img src="troll.png" alt=""><p>Записал. <a onclick="location.reload()">Изменить</a></p></div>`;
+  const last=document.querySelector('#thread .post:last-child');
+  if(last){last.classList.add('hl'); last.scrollIntoView({block:'center',behavior:'smooth'});}
 });
 </script>
 </body>
