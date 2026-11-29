@@ -8,6 +8,7 @@
 <style>
 :root{--bg:#eeeeee;--post:#dddddd;--txt:#333;--red:#800000;--name:#117743;--green:#789922;--link:#ff6600;--line:#ccc}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 Arial,Helvetica,sans-serif;overflow-x:hidden}
 a{color:var(--link);text-decoration:none;cursor:pointer}
 .top{background:#f5f5f5;border-bottom:1px solid var(--line);font-size:12px;padding:5px 8px;color:#888}
@@ -50,15 +51,16 @@ textarea{min-height:70px;resize:vertical}
 button{font:bold 14px Arial;padding:8px 18px;border:1px solid #888;background:linear-gradient(#fafafa,#ddd);cursor:pointer}
 button[disabled]{opacity:.45;cursor:wait}
 .err{color:#c00;font-weight:bold;margin-top:8px;min-height:1em}
-.ok{text-align:center}
-.ok img{width:min(60vw,240px);height:auto;animation:spin 6s linear infinite}
+.donebar{display:flex;align-items:center;gap:10px;background:var(--post);border:1px solid #bbb;padding:8px 10px;margin:14px 0;font-weight:bold}
+.donebar img{width:38px;height:auto;animation:spin 6s linear infinite}
+.donebar a{font-weight:normal}
 @keyframes spin{0%{transform:rotate(0)}25%{transform:rotate(15deg) scale(1.1)}50%{transform:rotate(-10deg)}75%{transform:rotate(370deg) scale(.9)}100%{transform:rotate(360deg)}}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 .snow i{position:absolute;top:-60px;opacity:.8;animation:fall linear infinite}
 .snow i img{width:100%;height:auto;display:block}
 @keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
 @media(max-width:520px){.row{flex-direction:column;gap:4px}.lab{flex:none;width:100%}.pic img{width:110px}.logo h1{font-size:24px}}
-@media(prefers-reduced-motion:reduce){.snow{display:none}.ok img{animation:none}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.donebar img{animation:none}}
 </style>
 </head>
 <body>
@@ -72,7 +74,9 @@ button[disabled]{opacity:.45;cursor:wait}
     <div class="pic"><img src="troll.png" alt=""></div>
     <div class="ph"><span class="subj">Новый год</span> <span class="nm">ОП</span> <span class="no">№0</span></div>
     <div class="body"><span class="gt">&gt;31 декабря</span>
-<span class="gt">&gt;у меня</span></div>
+<span class="gt">&gt;у меня</span>
+
+Тайный Санта: купи физический подарочный сертификат на 1000 ₽ (только не Золотое Яблоко) и принеси с собой. Все сертификаты кидаем в мешок, потом каждый вытягивает случайный.</div>
     <div class="clr"></div>
   </div>
 
@@ -80,6 +84,7 @@ button[disabled]{opacity:.45;cursor:wait}
   <div id="thread"><div class="empty" id="empty">Загрузка…</div></div>
 
   <div id="formBox">
+  <div class="donebar" id="doneBar" hidden><img src="troll.png" alt=""><span>Анкета отправлена</span><a id="reopen">изменить</a></div>
   <form class="form" id="f" autocomplete="off" novalidate>
     <h2>Анкета</h2>
     <div class="row"><div class="lab">Имя</div><div class="ctl">
@@ -266,6 +271,9 @@ function sync(){
   $('strong').classList.toggle('on', $('strongCb').checked && drink==='Да');
 }
 f.addEventListener('change',sync); sync();
+function collapse(on){ f.hidden=on; $('doneBar').hidden=!on; $('send').disabled=false; }
+$('reopen').addEventListener('click',()=>collapse(false));
+try{ if(localStorage.getItem('ng27_done')) collapse(true); }catch(_){}
 const vals=n=>[...f.querySelectorAll(`input[name="${n}"]:checked`)].map(x=>x.value);
 function collect(){
   const d={name:f.name.value.trim(), come:f.come.value};
@@ -310,7 +318,8 @@ f.addEventListener('submit',async e=>{
   }catch(_){err.textContent='Не отправилось, попробуй ещё раз'; $('send').disabled=false; return;}
   const pub={t:'form',name:d.name,come:d.come,people:d.people,drink:d.drink,alc:d.alc,strong:d.strong,soft:d.soft,food:d.food};
   try{await pubPost(pub);}catch(_){}
-  $('formBox').innerHTML=`<div class="ok"><img src="troll.png" alt=""><p>Записал. <a onclick="location.reload()">Изменить</a></p></div>`;
+  try{localStorage.setItem('ng27_done','1')}catch(_){}
+  collapse(true);
   const last=document.querySelector('#thread .post:last-child');
   if(last){last.classList.add('hl'); last.scrollIntoView({block:'center',behavior:'smooth'});}
 });
