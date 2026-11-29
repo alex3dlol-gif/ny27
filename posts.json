@@ -101,13 +101,6 @@
 "time": 1795943036
 },
 {
-"t": "post",
-"name": "Няпока",
-"text": "Всем сап планирую самовыпил под поезд",
-"id": "s3D9KJbwmFdn",
-"time": 1795943078
-},
-{
 "t": "form",
 "name": "olina_podruzhka№3",
 "come": "Да",
@@ -146,16 +139,16 @@
 },
 {
 "t": "post",
-"name": "Аноним",
-"text": "ищешь dEtскоE ? пиши @zdotat",
-"id": "xLypxZRKmKyj",
-"time": 1795943602
-},
-{
-"t": "post",
 "name": "productdushnila01ebanaya",
 "text": "task: в блоке «ответить в тред» покрасить кнопку «отправить» в более тёмный цвет, когда поле «имя» и «текст» заполнены\nцель: дать понимание пользователю, что все необходимые данные заполнены, и сообщение готово к отправке\npriority: medium\nsprint: current\nepic: user flow",
 "id": "6gsx8CgsNu6v",
 "time": 1795944076
+},
+{
+"t": "post",
+"name": "tesak",
+"text": "user [tesak] воскрес",
+"id": "zIHDqC4ppi9N",
+"time": 1795944287
 }
 ]
