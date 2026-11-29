@@ -298,7 +298,7 @@ function collect(){
 
 function validate(d){
   if(!d.name) return 'Имя напиши. «Аноним» — тоже не имя.';
-  if(/^анон(им)?$/i.test(d.name)) return 'Анонимов ОП не кормит. Нормальное имя.';
+  if(/^(анон(им)?|аноним|anon(ymous)?)$/i.test(d.name)) return 'Анонимов ОП не кормит. Нормальное имя.';
   if(!d.come) return 'Придёшь или нет?';
   if(d.come!=='Не смогу'){
     if(!d.drink) return 'Пить будешь? Ответь честно, это для статистики.';

@@ -78,6 +78,9 @@ with urllib.request.urlopen(url, timeout=60) as r:
             print("skip junk", ev["id"], e)
             continue
         key = d["name"].strip().lower()
+        if key.startswith("test-"):
+            tg("🧪 Тестовая анкета (в итоги не идёт)\n" + human(d))
+            continue
         upd = key in st["answers"]
         st["answers"][key] = d
         new.append((d, upd))
