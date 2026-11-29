@@ -9,171 +9,96 @@
 :root{--bg:#eeeeee;--post:#dddddd;--txt:#333;--red:#800000;--name:#117743;--green:#789922;--link:#ff6600;--line:#ccc}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 Arial,Helvetica,sans-serif;overflow-x:hidden}
-a{color:var(--link);text-decoration:none}
-.top{background:#f5f5f5;border-bottom:1px solid var(--line);font-size:12px;padding:5px 8px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a{color:var(--link);text-decoration:none;cursor:pointer}
+.top{background:#f5f5f5;border-bottom:1px solid var(--line);font-size:12px;padding:5px 8px;color:#888}
 .top b{color:var(--red)}
 .wrap{max-width:760px;margin:0 auto;padding:10px}
-.logo{text-align:center;margin:14px 0 4px}
+.logo{text-align:center;margin:14px 0 10px}
 .logo h1{margin:0;color:var(--red);font:bold 30px Tahoma,Arial,sans-serif;letter-spacing:-1px}
-.logo small{color:#888}
-.marq{overflow:hidden;white-space:nowrap;background:#000;color:#ff0;font:bold 13px monospace;padding:3px 0;margin:10px 0}
-.marq span{display:inline-block;padding-left:100%;animation:mq 18s linear infinite}
-@keyframes mq{to{transform:translateX(-100%)}}
 hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .post{background:var(--post);border:1px solid #ccc;border-radius:2px;padding:6px 9px 8px;margin:8px 0;display:table;max-width:100%}
 .post.op{background:transparent;border:0;padding:0 0 4px;display:block}
+.post.hl{background:#f0d0b0}
 .ph{font-size:13px;margin-bottom:4px}
 .ph .subj{color:#0f0c5d;font-weight:bold}
 .ph .nm{color:var(--name);font-weight:bold}
-.ph .dt{color:#666}
-.ph .no{color:#666}
+.ph .dt,.ph .no{color:#666}
+.ph .no{cursor:pointer}
 .ph .you{color:var(--red);font-weight:bold}
-.pic{float:left;margin:2px 12px 6px 0;text-align:center;font-size:11px;color:#666}
-.pic svg{display:block;width:150px;height:150px;background:#fff;border:1px solid #ccc}
+.tag{font-size:11px;background:#789922;color:#fff;padding:1px 5px;border-radius:2px;margin-left:4px;vertical-align:1px}
+.tag.no{background:#999}
+.pic{float:left;margin:2px 12px 6px 0}
+.pic img{display:block;width:150px;height:auto}
 .gt{color:var(--green)}
 .ref{color:var(--red)}
-.body{word-wrap:break-word}
-.body p{margin:0 0 6px}
+.body{word-wrap:break-word;white-space:pre-wrap}
 .clr{clear:both}
-.mini svg{width:70px;height:70px}
-/* form */
+.empty{color:#888;font-size:13px;margin:8px 0}
 .form{background:var(--post);border:1px solid #bbb;padding:10px;margin:14px 0}
 .form h2{margin:0 0 8px;font-size:15px;color:var(--red)}
 .row{display:flex;gap:8px;margin:0 0 10px;align-items:flex-start}
 .lab{flex:0 0 110px;background:#ccc;color:#222;font-weight:bold;font-size:13px;padding:6px 7px;border:1px solid #bbb}
 .ctl{flex:1;min-width:0}
 input[type=text],input[type=number],textarea{width:100%;font:14px Arial;padding:6px;border:1px solid #aaa;background:#fff;border-radius:0}
-textarea{min-height:60px;resize:vertical}
+textarea{min-height:70px;resize:vertical}
 .opts{display:flex;flex-wrap:wrap;gap:6px}
-.opts label{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #aaa;padding:6px 9px;cursor:pointer;user-select:none;font-size:14px}
+.opts label{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #aaa;padding:6px 9px;cursor:pointer;user-select:none}
 .opts input{margin:0;accent-color:var(--red)}
 .opts label:has(input:checked){background:#ffe9c7;border-color:var(--link)}
 .sub{margin-top:8px;padding:8px;border-left:3px solid var(--green);background:#e8e8e8;display:none}
 .sub.on{display:block}
-.hint{font-size:12px;color:#777;margin-top:4px}
-.capt{display:flex;align-items:center;gap:10px;background:#f9f9f9;border:1px solid #aaa;padding:8px;max-width:330px}
-.capt .box{width:26px;height:26px;border:2px solid #888;background:#fff;display:grid;place-items:center;cursor:pointer;font-weight:bold;color:var(--green);transition:transform .15s}
-.capt small{color:#999;display:block;font-size:10px}
-.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 button{font:bold 14px Arial;padding:8px 18px;border:1px solid #888;background:linear-gradient(#fafafa,#ddd);cursor:pointer}
-button:active{background:#ccc}
-button[disabled]{opacity:.45;cursor:not-allowed}
+button[disabled]{opacity:.45;cursor:wait}
 .err{color:#c00;font-weight:bold;margin-top:8px;min-height:1em}
-/* done */
-.done{text-align:center;padding:10px 0}
-.done svg{width:min(70vw,300px);height:auto;animation:spin 6s linear infinite}
-.done h2{font:bold 42px Impact,Haettenschweiler,'Arial Black',sans-serif;margin:6px 0;color:#000;text-transform:uppercase;text-shadow:2px 2px 0 #fff}
+.ok{text-align:center}
+.ok img{width:min(60vw,240px);height:auto;animation:spin 6s linear infinite}
 @keyframes spin{0%{transform:rotate(0)}25%{transform:rotate(15deg) scale(1.1)}50%{transform:rotate(-10deg)}75%{transform:rotate(370deg) scale(.9)}100%{transform:rotate(360deg)}}
-.fallback{display:none;margin-top:8px}
-.fallback textarea{font:12px monospace;min-height:110px}
-/* snow */
 .snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
-.snow i{position:absolute;top:-60px;width:28px;height:28px;opacity:.8;animation:fall linear infinite}
-.snow i svg{width:100%;height:100%}
+.snow i{position:absolute;top:-60px;opacity:.8;animation:fall linear infinite}
+.snow i img{width:100%;height:auto;display:block}
 @keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
-.foot{text-align:center;color:#999;font-size:11px;margin:24px 0 40px}
-.bump{display:inline-block;animation:shake .4s infinite}
-@keyframes shake{25%{transform:translate(1px,-1px) rotate(-2deg)}75%{transform:translate(-1px,1px) rotate(2deg)}}
-@media(max-width:520px){.row{flex-direction:column;gap:4px}.lab{flex:none;width:100%}.pic svg{width:110px;height:110px}.logo h1{font-size:24px}}
-@media(prefers-reduced-motion:reduce){.snow,.marq span{display:none}.done svg{animation:none}}
+@media(max-width:520px){.row{flex-direction:column;gap:4px}.lab{flex:none;width:100%}.pic img{width:110px}.logo h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.ok img{animation:none}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <symbol id="tf" viewBox="0 0 200 200">
-      <path d="M28 70 Q30 22 92 16 Q160 12 178 58 Q192 96 172 138 Q150 182 96 186 Q46 186 26 150 Q10 118 28 70Z" fill="#fff" stroke="#000" stroke-width="4"/>
-      <path d="M52 66 Q74 50 96 62" fill="none" stroke="#000" stroke-width="4"/>
-      <path d="M118 58 Q142 44 166 60" fill="none" stroke="#000" stroke-width="4"/>
-      <path d="M56 80 Q76 70 94 80 Q76 90 56 80Z" fill="#000"/>
-      <path d="M122 76 Q142 66 162 76 Q142 86 122 76Z" fill="#000"/>
-      <path d="M100 86 Q104 104 96 112" fill="none" stroke="#000" stroke-width="3"/>
-      <path d="M36 104 Q100 132 176 98 Q170 150 112 164 Q56 166 36 104Z" fill="#fff" stroke="#000" stroke-width="4"/>
-      <path d="M44 112 Q100 140 170 108" fill="none" stroke="#000" stroke-width="2.5"/>
-      <path d="M60 122 L64 152 M78 127 L80 160 M96 130 L97 163 M114 129 L113 162 M132 125 L129 157 M150 119 L146 149" stroke="#000" stroke-width="2.5"/>
-      <path d="M30 96 Q22 110 32 124 M180 88 Q190 104 178 118" fill="none" stroke="#000" stroke-width="3"/>
-      <path d="M70 172 Q96 180 124 172" fill="none" stroke="#000" stroke-width="2"/>
-    </symbol>
-  </defs>
-</svg>
-
 <div class="snow" id="snow" aria-hidden="true"></div>
-
-<div class="top">[ <a>b</a> / <b>ny</b> / <a>oliv</a> / <a>kur</a> / <a>salut</a> / <a>pohmel</a> ] &nbsp; [ Главная · Каталог · Настройки · Выйти из чата ]</div>
+<div class="top">[ b / <b>ny</b> ]</div>
 
 <div class="wrap">
-  <div class="logo">
-    <h1>/ny/ — Новый год</h1>
-    <small>Тематика: оливье, куранты, «ну всё, последний тост»</small>
-  </div>
-  <div class="marq"><span>ВНИМАНИЕ: НОВЫЙ ГОД НЕ ОТМЕНЯЕТСЯ ◆ МАНДАРИНЫ ЗАВЕЗЛИ ◆ ОЛИВЬЕ ПОЯВИТСЯ 31-ГО И ИСЧЕЗНЕТ 2-ГО ◆ ДЕД МОРОЗ ПОД ПОДОЗРЕНИЕМ ◆ МОДЕРАЦИЯ УШЛА РЕЗАТЬ САЛАТЫ ◆</span></div>
+  <div class="logo"><h1>/ny/ — Новый год</h1></div>
 
   <div class="post op">
-    <div class="pic">
-      <svg viewBox="0 0 200 200"><use href="#tf"/></svg>
-      ded_moroz_final_v3.png
-    </div>
-    <div class="ph"><span class="subj">Встречаем 2027 вместе</span> <span class="nm">Аноним</span> <span class="dt">31/12/26 Чтв 23:59:59</span> <span class="no">№2027</span></div>
-    <div class="body">
-      <p><span class="gt">&gt;31 декабря</span><br>
-      <span class="gt">&gt;собираемся у ОПа</span><br>
-      <span class="gt">&gt;куранты, салют, оливье тазиком</span><br>
-      <span class="gt">&gt;где — ты знаешь</span><br>
-      <span class="gt">&gt;если не знаешь — значит, тебе не сюда</span></p>
-      <p>Заполни анкету внизу, чтобы ОП понял, сколько брать. Без анкеты оливье не положено.</p>
-    </div>
+    <div class="pic"><img src="troll.png" alt=""></div>
+    <div class="ph"><span class="subj">Новый год</span> <span class="nm">ОП</span> <span class="no">№0</span></div>
+    <div class="body"><span class="gt">&gt;31 декабря</span>
+<span class="gt">&gt;у меня</span>
+Заполните анкету, чтобы я понял, сколько брать еды и бухла.</div>
     <div class="clr"></div>
   </div>
 
-  <div class="post"><div class="ph"><span class="nm">Аноним</span> <span class="dt">31/12/26 Чтв 23:59:59</span> <span class="no">№2028</span></div>
-    <div class="body"><span class="ref">&gt;&gt;2027</span><br>а мандарины будут?</div></div>
-
-  <div class="post"><div class="ph"><span class="nm">Аноним</span> <span class="dt">31/12/26 Чтв 23:59:59</span> <span class="no">№2029</span></div>
-    <div class="body"><span class="ref">&gt;&gt;2028</span><br>будут. сколько — зависит от анкеты.</div></div>
-
-  <div class="post"><div class="ph"><span class="nm">Аноним</span> <span class="dt">31/12/26 Чтв 23:59:59</span> <span class="no">№2030</span></div>
-    <div class="body"><span class="gt">&gt;в 2026 году заполнять анкету на новый год</span><br><span class="gt">&gt;в 2026 году заполнять анкету на новый год</span><br>дожили</div></div>
-
-  <div class="post"><div class="pic mini"><svg viewBox="0 0 200 200"><use href="#tf"/></svg></div>
-    <div class="ph"><span class="nm">Аноним</span> <span class="dt">31/12/26 Чтв 23:59:59</span> <span class="no">№2031</span></div>
-    <div class="body"><span class="ref">&gt;&gt;2030</span><br>а ты хотел, чтобы снова было три литра шампанского на десятерых?<div class="clr"></div></div></div>
-
-  <div class="post"><div class="ph"><span class="nm">Дед Мороз</span> <span class="dt">31/12/26 Чтв 23:59:59</span> <span class="no">№2032</span></div>
-    <div class="body">я тоже приду</div></div>
-
-  <div class="post"><div class="ph"><span class="nm">Аноним</span> <span class="dt">31/12/26 Чтв 23:59:59</span> <span class="no">№2033</span></div>
-    <div class="body"><span class="ref">&gt;&gt;2032</span><br>тебя никто не звал, ты даже анкету не заполнил</div></div>
-
-  <div class="post"><div class="ph"><span class="nm">Аноним</span> <span class="dt">31/12/26 Чтв 23:59:59</span> <span class="no">№2034</span></div>
-    <div class="body"><span class="bump">БАМП</span></div></div>
-
-  <hr>
-
   <div id="formBox">
   <form class="form" id="f" autocomplete="off" novalidate>
-    <h2>Ответить в тред (анкета)</h2>
-
+    <h2>Анкета</h2>
     <div class="row"><div class="lab">Имя</div><div class="ctl">
-      <input type="text" name="name" maxlength="40" placeholder="Аноним не прокатит">
+      <input type="text" name="name" maxlength="40">
     </div></div>
 
     <div class="row"><div class="lab">Придёшь?</div><div class="ctl"><div class="opts">
       <label><input type="radio" name="come" value="Да"> Да</label>
-      <label><input type="radio" name="come" value="Да, но позже"> Да, но позже</label>
-      <label><input type="radio" name="come" value="Не смогу"> Не смогу</label>
+      <label><input type="radio" name="come" value="Позже"> Позже</label>
+      <label><input type="radio" name="come" value="Нет"> Нет</label>
     </div></div></div>
 
     <div id="rest">
     <div class="row"><div class="lab">Сколько вас</div><div class="ctl">
       <input type="number" name="people" min="1" max="9" value="1" inputmode="numeric" style="max-width:90px">
-      <div class="hint">Считая тебя. Кота не считаем.</div>
     </div></div>
 
     <div class="row"><div class="lab">Пить будешь?</div><div class="ctl">
       <div class="opts">
         <label><input type="radio" name="drink" value="Да"> Да</label>
         <label><input type="radio" name="drink" value="Нет"> Нет</label>
-        <label><input type="radio" name="drink" value="Немного"> Немного</label>
       </div>
       <div class="sub" id="alc">
         <div class="opts">
@@ -189,7 +114,7 @@ button[disabled]{opacity:.45;cursor:not-allowed}
             <label><input type="checkbox" name="strong" value="Коньяк"> Коньяк</label>
             <label><input type="checkbox" name="strong" value="Ром"> Ром</label>
             <label><input type="checkbox" name="strong" value="Текила"> Текила</label>
-            <label><input type="checkbox" name="strong" value="Что нальют"> Что нальют</label>
+            <label><input type="checkbox" name="strong" value="Любое"> Любое</label>
           </div>
         </div>
       </div>
@@ -198,7 +123,6 @@ button[disabled]{opacity:.45;cursor:not-allowed}
           <label><input type="checkbox" name="soft" value="Сок"> Сок</label>
           <label><input type="checkbox" name="soft" value="Газировка"> Газировка</label>
           <label><input type="checkbox" name="soft" value="Чай"> Чай</label>
-          <label><input type="checkbox" name="soft" value="Детское шампанское"> Детское шампанское</label>
         </div>
       </div>
     </div></div>
@@ -209,166 +133,185 @@ button[disabled]{opacity:.45;cursor:not-allowed}
         <label><input type="checkbox" name="food" value="Шуба"> Шуба</label>
         <label><input type="checkbox" name="food" value="Мясо"> Мясо</label>
         <label><input type="checkbox" name="food" value="Курица"> Курица</label>
-        <label><input type="checkbox" name="food" value="Нарезки и сыр"> Нарезки и сыр</label>
+        <label><input type="checkbox" name="food" value="Нарезка"> Нарезка</label>
         <label><input type="checkbox" name="food" value="Пицца"> Пицца</label>
         <label><input type="checkbox" name="food" value="Роллы"> Роллы</label>
         <label><input type="checkbox" name="food" value="Мандарины"> Мандарины</label>
         <label><input type="checkbox" name="food" value="Сладкое"> Сладкое</label>
         <label><input type="checkbox" name="food" value="Без мяса"> Без мяса</label>
-        <label><input type="checkbox" name="food" value="Ем всё"> Ем всё</label>
+        <label><input type="checkbox" name="food" value="Всё"> Всё</label>
       </div>
-      <input type="text" name="noeat" maxlength="100" placeholder="Не ем / аллергия (необязательно)" style="margin-top:8px">
-    </div></div>
-
-    <div class="row"><div class="lab">Комментарий</div><div class="ctl">
-      <textarea name="comment" maxlength="300" placeholder="Принесу салют / приду с гитарой / ещё что-то"></textarea>
+      <input type="text" name="noeat" maxlength="100" placeholder="Не ем / аллергия" style="margin-top:8px">
     </div></div>
     </div>
 
-    <div class="row"><div class="lab">Капча</div><div class="ctl">
-      <div class="capt"><div class="box" id="capBox" role="checkbox" aria-checked="false" tabindex="0"></div>
-        <div>Я не Дед Мороз<small>reCAPTCHA от ОПа · Конфиденциальность · Условия</small></div></div>
-    </div></div>
-
-    <div class="btns">
-      <button type="submit" id="send">Отправить</button>
-      <button type="button" disabled title="Сажа отключена на праздники">Сажа</button>
-    </div>
+    <button type="submit" id="send">Отправить</button>
     <div class="err" id="err"></div>
   </form>
   </div>
 
-  <div class="foot">Все права защищены Дедом Морозом. Администрация не несёт ответственности за похмелье.</div>
+  <hr>
+  <div id="thread"><div class="empty" id="empty">Загрузка…</div></div>
+
+  <form class="form" id="rf" autocomplete="off">
+    <h2>Ответить в тред</h2>
+    <div class="row"><div class="lab">Имя</div><div class="ctl"><input type="text" name="name" maxlength="40" placeholder="Аноним"></div></div>
+    <div class="row"><div class="lab">Текст</div><div class="ctl"><textarea name="text" maxlength="1000"></textarea></div></div>
+    <button type="submit" id="rsend">Отправить</button>
+    <div class="err" id="rerr"></div>
+  </form>
 </div>
 
 <script>
 const TOPIC = "ng27-7e7d957044c2b46762b65e3b";
+const PTOPIC = "ng27-t-5b1f0c93a7e24d68";
 const PUB = {"kty":"RSA","n":"vd1_t8QFs3IiK4CBMCkfu-ATudBxGq1JvDYG89d_ogDf9AAlqQ46POewiVWTMExsY4lcjxxBdmOEX8d7cJseI_Ua92gDdqAAPIlWs0V0tkF8pKYuqHvVNHaMzXcVMvYcc-CbBwzVyW3iJ-I5H8FBJ67PeQUaP9Pmmeq7eIahm5TKE3oJHm0giUIptFVtXFRLMjAfhnE70gSOAPCAHLZsEQPoG97f-zDFt6H2ozM-qvasEOO4_J264HYloviv4Vo4XuJD6bNK_w6QoyVpM0daHqvS6zT1TJIffascUh87lJV_YLSTmxr6pfU-aEm6tnN3pE-12sqfCi6pPCC0dkF9DQ","e":"AQAB"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let mine=[]; try{mine=JSON.parse(localStorage.getItem('ng27_mine')||'[]')}catch(_){}
 
-/* trollface snow */
+/* snow */
 (function(){
-  const s=document.getElementById('snow'), n=innerWidth<600?12:20;
+  const s=$('snow'), n=innerWidth<600?12:20;
   for(let i=0;i<n;i++){
-    const el=document.createElement('i');
-    const sz=16+Math.random()*26;
+    const el=document.createElement('i'), sz=16+Math.random()*26;
     el.style.cssText=`left:${Math.random()*100}vw;width:${sz}px;height:${sz}px;animation-duration:${7+Math.random()*10}s;animation-delay:${-Math.random()*15}s`;
-    el.innerHTML='<svg viewBox="0 0 200 200"><use href="#tf"/></svg>';
+    el.innerHTML='<img src="troll.png" alt="">';
     s.appendChild(el);
   }
 })();
 
-const f=document.getElementById('f'), $=id=>document.getElementById(id);
-const err=$('err');
+/* ---------- thread ---------- */
+const posts=new Map();
+function fmtDate(t){const d=new Date(t*1000);const p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}`;}
+function markup(s){
+  return esc(s).split('\n').map(l=>{
+    l=l.replace(/&gt;&gt;(\d+)/g,'<a class="ref" data-r="$1">&gt;&gt;$1</a>');
+    return /^&gt;(?!&gt;)/.test(l)?`<span class="gt">${l}</span>`:l;
+  }).join('\n');
+}
+function formBody(p){
+  if(p.come==='Нет') return 'Не приду.';
+  let lines=[p.come==='Позже'?'Приду попозже':'Приду'];
+  if(p.people>1) lines[0]+=` (нас ${p.people})`;
+  if(p.drink==='Нет') lines.push('Не пью'+(p.soft&&p.soft.length?': '+p.soft.join(', ').toLowerCase():''));
+  else if(p.alc&&p.alc.length){let a=p.alc.map(x=>x==='Крепкое'&&p.strong&&p.strong.length?p.strong.join(', '):x).join(', ');lines.push('Пью: '+a.toLowerCase());}
+  if(p.food&&p.food.length) lines.push('Ем: '+p.food.join(', ').toLowerCase());
+  return lines.map(l=>'>'+l).join('\n');
+}
+function render(){
+  const list=[...posts.values()].sort((a,b)=>a.time-b.time);
+  const box=$('thread');
+  if(!list.length){box.innerHTML='<div class="empty">Пока никто не отписался.</div>';return;}
+  box.innerHTML=list.map((p,i)=>{
+    const n=i+1, me=mine.includes(p.id);
+    const tag=p.t==='form'?`<span class="tag${p.come==='Нет'?' no':''}">анкета</span>`:'';
+    const body=p.t==='form'?formBody(p):p.text;
+    return `<div class="post" id="p${n}"><div class="ph"><span class="nm">${esc(p.name||'Аноним')}</span>${me?' <span class="you">(You)</span>':''}${tag} <span class="dt">${fmtDate(p.time)}</span> <span class="no" data-n="${n}">№${n}</span></div><div class="body">${markup(body)}</div></div>`;
+  }).join('');
+}
+function add(id,time,msg){
+  if(posts.has(id)) return false;
+  let p; try{p=JSON.parse(msg)}catch(_){return false}
+  if(!p||(p.t!=='post'&&p.t!=='form')) return false;
+  if(p.t==='post'&&!String(p.text||'').trim()) return false;
+  if(String(p.name||'').toLowerCase().startsWith('test-')) return false;
+  p.id=id; p.time=time; posts.set(id,p); return true;
+}
+async function load(){
+  try{const r=await fetch('posts.json?'+Date.now()); if(r.ok) for(const p of await r.json()) add(p.id,p.time,JSON.stringify(p));}catch(_){}
+  try{
+    const r=await fetch(`https://ntfy.sh/${PTOPIC}/json?poll=1&since=all`);
+    for(const l of (await r.text()).split('\n')){ if(!l) continue; const e=JSON.parse(l); if(e.event==='message') add(e.id,e.time,e.message); }
+  }catch(_){}
+  render();
+  try{
+    const es=new EventSource(`https://ntfy.sh/${PTOPIC}/sse`);
+    es.onmessage=ev=>{const e=JSON.parse(ev.data); if(e.event==='message'&&add(e.id,e.time,e.message)) render();};
+  }catch(_){}
+}
+load();
 
-/* conditional blocks */
+$('thread').addEventListener('click',e=>{
+  const no=e.target.closest('.no'), ref=e.target.closest('.ref');
+  if(no){const t=document.querySelector('#rf textarea'); t.value+=`>>${no.dataset.n}\n`; t.focus(); t.scrollIntoView({block:'center'});}
+  if(ref){const el=$('p'+ref.dataset.r); if(el){document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl')); el.classList.add('hl'); el.scrollIntoView({block:'center',behavior:'smooth'});}}
+});
+
+async function pubPost(obj){
+  const r=await fetch('https://ntfy.sh/'+PTOPIC,{method:'POST',body:JSON.stringify(obj)});
+  if(!r.ok) throw 0;
+  const j=await r.json(); mine.push(j.id);
+  try{localStorage.setItem('ng27_mine',JSON.stringify(mine.slice(-50)))}catch(_){}
+  add(j.id,j.time,JSON.stringify(obj)); render();
+}
+
+/* reply */
+const rf=$('rf');
+rf.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const text=rf.text.value.trim(), name=rf.name.value.trim();
+  if(!text){$('rerr').textContent='Пустое не отправить';return;}
+  $('rsend').disabled=true; $('rerr').textContent='';
+  try{await pubPost({t:'post',name,text}); rf.text.value='';}catch(_){$('rerr').textContent='Не отправилось, попробуй ещё раз';}
+  $('rsend').disabled=false;
+});
+
+/* anketa */
+const f=$('f'), err=$('err');
 function sync(){
   const come=f.come.value, drink=f.drink.value;
-  $('rest').style.display = come==='Не смогу' ? 'none' : '';
-  $('alc').classList.toggle('on', drink==='Да'||drink==='Немного');
+  $('rest').style.display = come==='Нет' ? 'none' : '';
+  $('alc').classList.toggle('on', drink==='Да');
   $('soft').classList.toggle('on', drink==='Нет');
-  $('strong').classList.toggle('on', $('strongCb').checked && (drink==='Да'||drink==='Немного'));
+  $('strong').classList.toggle('on', $('strongCb').checked && drink==='Да');
 }
 f.addEventListener('change',sync); sync();
-
-/* captcha: runs away once, then gives up */
-let capOk=false, capRun=0;
-const cap=$('capBox');
-function capClick(){
-  if(capOk) return;
-  if(capRun<1){capRun++; cap.style.transform='translate(60px,-6px)'; err.textContent='Подозрительно похоже на Деда Мороза. Попробуй ещё раз.'; setTimeout(()=>cap.style.transform='',650); return;}
-  capOk=true; cap.textContent='✔'; cap.setAttribute('aria-checked','true'); err.textContent='';
-}
-cap.addEventListener('click',capClick);
-cap.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();capClick();}});
-
 const vals=n=>[...f.querySelectorAll(`input[name="${n}"]:checked`)].map(x=>x.value);
-
 function collect(){
   const d={name:f.name.value.trim(), come:f.come.value};
-  if(d.come!=='Не смогу'){
+  if(d.come!=='Нет'){
     d.people=Math.max(1,Math.min(9,parseInt(f.people.value)||1));
     d.drink=f.drink.value;
     if(d.drink==='Нет') d.soft=vals('soft');
     else if(d.drink){ d.alc=vals('alc'); if(d.alc.includes('Крепкое')) d.strong=vals('strong'); }
-    d.food=vals('food'); d.noeat=f.noeat.value.trim(); d.comment=f.comment.value.trim();
+    d.food=vals('food'); d.noeat=f.noeat.value.trim();
   }
   d.ts=new Date().toISOString();
   return d;
 }
-
 function validate(d){
-  if(!d.name) return 'Имя напиши. «Аноним» — тоже не имя.';
-  if(/^(анон(им)?|аноним|anon(ymous)?)$/i.test(d.name)) return 'Анонимов ОП не кормит. Нормальное имя.';
+  if(!d.name) return 'Напиши имя';
   if(!d.come) return 'Придёшь или нет?';
-  if(d.come!=='Не смогу'){
-    if(!d.drink) return 'Пить будешь? Ответь честно, это для статистики.';
-    if(d.drink!=='Нет' && !d.alc.length) return 'Выбери, что пьёшь. Хотя бы что-нибудь.';
-    if(d.alc && d.alc.includes('Крепкое') && !d.strong.length) return 'Что именно крепкое? Можно «Что нальют».';
-    if(!d.food.length) return 'Отметь еду. Или «Ем всё».';
+  if(d.come!=='Нет'){
+    if(!d.drink) return 'Пить будешь?';
+    if(d.drink==='Да' && !d.alc.length) return 'Что пьёшь?';
+    if(d.alc && d.alc.includes('Крепкое') && !d.strong.length) return 'Какое крепкое?';
+    if(!d.food.length) return 'Отметь еду';
   }
-  if(!capOk) return 'Капча. Докажи, что ты не Дед Мороз.';
   return '';
 }
-
 const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
 async function seal(obj){
   const pub=await crypto.subtle.importKey('jwk',PUB,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
   const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);
   const iv=crypto.getRandomValues(new Uint8Array(12));
   const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj)));
-  const raw=await crypto.subtle.exportKey('raw',key);
-  const ek=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,raw);
+  const ek=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',key));
   return 'v1.'+b64(ek)+'.'+b64(iv)+'.'+b64(ct);
 }
-
-function human(d){
-  let t=`${d.name}: ${d.come}`;
-  if(d.come!=='Не смогу'){
-    t+=`, человек: ${d.people}\nПьёт: ${d.drink}`;
-    if(d.alc&&d.alc.length) t+=' — '+d.alc.join(', ');
-    if(d.strong&&d.strong.length) t+=' ('+d.strong.join(', ')+')';
-    if(d.soft&&d.soft.length) t+=' — '+d.soft.join(', ');
-    t+=`\nЕда: ${d.food.join(', ')}`;
-    if(d.noeat) t+=`\nНе ест: ${d.noeat}`;
-    if(d.comment) t+=`\nКоммент: ${d.comment}`;
-  }
-  return t;
-}
-
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-function done(d, ok){
-  const no=2035+Math.floor(Math.random()*60);
-  const msg = d.come==='Не смогу'
-    ? 'Жаль. Оливье будет скучать.'
-    : 'Принято. Ты в списке. ОП уже считает, сколько брать.';
-  $('formBox').innerHTML=`
-    <div class="post"><div class="ph"><span class="nm">${esc(d.name)}</span> <span class="you">(You)</span> <span class="dt">только что</span> <span class="no">№${no}</span></div>
-      <div class="body">${esc(human(d)).replace(/\n/g,'<br>')}</div></div>
-    <div class="done">
-      <svg viewBox="0 0 200 200"><use href="#tf"/></svg>
-      <h2>${d.come==='Не смогу'?'Problem?':'U mad?'}</h2>
-      <div>${msg}</div>
-      ${ok?'':`<div class="err">Сервер ушёл резать салаты, анкета не улетела.<br>Скопируй текст ниже и скинь ОПу лично.</div>
-      <div class="fallback" style="display:block"><textarea readonly>${esc(human(d))}</textarea></div>`}
-      <p><button type="button" onclick="location.reload()">Заполнить заново</button></p>
-    </div>`;
-  scrollTo({top:$('formBox').offsetTop-10,behavior:'smooth'});
-}
-
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   const d=collect(), v=validate(d);
   if(v){err.textContent=v;return;}
-  err.textContent=''; const btn=$('send'); btn.disabled=true; btn.textContent='Отправляю…';
-  let ok=false;
+  err.textContent=''; $('send').disabled=true;
   try{
-    const body=await seal(d);
-    const r=await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body});
-    ok=r.ok;
-  }catch(_){ok=false;}
-  try{localStorage.setItem('ng27_sent','1');}catch(_){}
-  done(d,ok);
+    const r=await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:await seal(d)});
+    if(!r.ok) throw 0;
+  }catch(_){err.textContent='Не отправилось, попробуй ещё раз'; $('send').disabled=false; return;}
+  const pub={t:'form',name:d.name,come:d.come,people:d.people,drink:d.drink,alc:d.alc,strong:d.strong,soft:d.soft,food:d.food};
+  try{await pubPost(pub);}catch(_){}
+  $('formBox').innerHTML=`<div class="ok"><img src="troll.png" alt=""><p>Записал. <a onclick="location.reload()">Изменить</a></p></div>`;
 });
 </script>
 </body>

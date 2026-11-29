@@ -85,6 +85,38 @@ with urllib.request.urlopen(url, timeout=60) as r:
         st["answers"][key] = d
         new.append((d, upd))
 
+# public thread topic -> posts.json archive + forward to TG
+PTOPIC = os.environ.get("PTOPIC")
+if PTOPIC:
+    arch = json.load(open("posts.json", encoding="utf-8")) if os.path.exists("posts.json") else []
+    seen = {p["id"] for p in arch}
+    url = f"https://ntfy.sh/{PTOPIC}/json?poll=1&since={st.get('since_pub', 'all')}"
+    with urllib.request.urlopen(url, timeout=60) as r:
+        for line in r.read().decode().splitlines():
+            ev = json.loads(line)
+            if ev.get("event") != "message":
+                continue
+            st["since_pub"] = ev["id"]
+            if ev["id"] in seen:
+                continue
+            try:
+                p = json.loads(ev["message"])
+                assert p.get("t") in ("post", "form")
+            except Exception:
+                continue
+            name = str(p.get("name") or "Аноним")[:40]
+            if name.lower().startswith("test-"):
+                continue
+            keep = {k: p[k] for k in ("t", "name", "text", "come", "people", "drink", "alc", "strong", "soft", "food") if k in p}
+            if p["t"] == "post":
+                keep["text"] = str(keep.get("text", ""))[:1000]
+                if not keep["text"].strip():
+                    continue
+                tg(f"💬 {name} в треде:\n{keep['text']}")
+            keep.update(id=ev["id"], time=ev["time"])
+            arch.append(keep); seen.add(ev["id"])
+    json.dump(arch, open("posts.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+
 for d, upd in new:
     tg(("✏️ Обновил анкету\n" if upd else "🎄 Новая анкета\n") + human(d))
 if new:

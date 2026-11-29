@@ -4,6 +4,8 @@ on:
     - cron: "*/10 * * * *"
   workflow_dispatch:
 concurrency: relay
+permissions:
+  contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -19,6 +21,7 @@ jobs:
       - run: python relay.py
         env:
           TOPIC: ${{ secrets.TOPIC }}
+          PTOPIC: ng27-t-5b1f0c93a7e24d68
           PRIV_KEY: ${{ secrets.PRIV_KEY }}
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
@@ -27,3 +30,9 @@ jobs:
         with:
           path: state
           key: st-${{ github.run_id }}
+      - name: archive
+        run: |
+          git add posts.json
+          git diff --cached --quiet && exit 0
+          git -c user.name=anon -c user.email=anon@example.invalid commit -q -m "."
+          git push -q
