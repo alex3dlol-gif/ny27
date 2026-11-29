@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>admin</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#eee;color:#333;font:14px/1.45 Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px}
+h1{color:#800000;font:bold 22px Tahoma,Arial,sans-serif;margin:6px 0 12px}
+input,button{font:inherit;padding:7px 10px;border:1px solid #aaa;border-radius:3px}
+button{background:#fff;cursor:pointer}
+.post{background:#ddd;border:1px solid #ccc;border-radius:2px;padding:6px 9px 8px;margin:8px 0;display:flex;gap:10px;align-items:flex-start}
+.post .c{flex:1;min-width:0}
+.nm{color:#117743;font-weight:bold}.dt{color:#666;font-size:13px}
+.body{white-space:pre-wrap;word-break:break-word}
+.del{color:#fff;background:#a00;border-color:#800;flex:none}
+.post.pend{opacity:.45}.post.pend .del{background:#999;border-color:#888}
+.note{color:#666;font-size:13px}.err{color:#a00}
+.tag{font-size:11px;background:#789922;color:#fff;padding:1px 5px;border-radius:2px;margin-left:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Админка треда</h1>
+<form id="login"><input id="pw" type="password" inputmode="numeric" placeholder="пароль" autofocus> <button>Войти</button> <span id="lerr" class="err"></span></form>
+<div id="panel" hidden>
+  <p class="note">Удаление применяется на сайте в течение ~10–20 минут (при следующем запуске релея). Серые посты уже ждут удаления.</p>
+  <div id="thread">Загрузка…</div>
+</div>
+</div>
+<script>
+const TOPIC = "ng27-7e7d957044c2b46762b65e3b";
+const PTOPIC = "ng27-t-5b1f0c93a7e24d68";
+const PUB = {"kty":"RSA","n":"vd1_t8QFs3IiK4CBMCkfu-ATudBxGq1JvDYG89d_ogDf9AAlqQ46POewiVWTMExsY4lcjxxBdmOEX8d7cJseI_Ua92gDdqAAPIlWs0V0tkF8pKYuqHvVNHaMzXcVMvYcc-CbBwzVyW3iJ-I5H8FBJ67PeQUaP9Pmmeq7eIahm5TKE3oJHm0giUIptFVtXFRLMjAfhnE70gSOAPCAHLZsEQPoG97f-zDFt6H2ozM-qvasEOO4_J264HYloviv4Vo4XuJD6bNK_w6QoyVpM0daHqvS6zT1TJIffascUh87lJV_YLSTmxr6pfU-aEm6tnN3pE-12sqfCi6pPCC0dkF9DQ","e":"AQAB"};
+const HASH = "8e9b669109df89620b94f2387dc53206a82ddc71d658f8f7a2b3a9b417370d3e";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
+const hex=buf=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+let PW='', pend=new Set(JSON.parse(localStorage.getItem('ng27_pend')||'[]'));
+const posts=new Map(); let deleted=new Set();
+
+async function check(pw){ return hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw)))===HASH; }
+async function enter(pw){ PW=pw; sessionStorage.setItem('ng27_pw',pw); $('login').hidden=true; $('panel').hidden=false; load(); }
+$('login').addEventListener('submit',async e=>{e.preventDefault(); const pw=$('pw').value.trim(); if(await check(pw)) enter(pw); else $('lerr').textContent='неверный пароль';});
+(async()=>{const s=sessionStorage.getItem('ng27_pw'); if(s&&await check(s)) enter(s);})();
+
+function fmtDate(t){const d=new Date(t*1000);const p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}`;}
+function body(p){ if(p.t==='post') return p.text; if(p.come==='Нет') return 'Не приду.'; return [p.come==='Позже'?'Приду попозже':'Приду',p.drink,typeof p.food==='string'?'Горячее: '+p.food:''].filter(Boolean).join(' · '); }
+function add(id,time,msg){
+  if(posts.has(id)||deleted.has(id)) return;
+  let p; try{p=JSON.parse(msg)}catch(_){return}
+  if(!p||(p.t!=='post'&&p.t!=='form')) return;
+  if(p.t==='post'&&!String(p.text||'').trim()) return;
+  p.id=id; p.time=time; posts.set(id,p);
+}
+function render(){
+  const list=[...posts.values()].sort((a,b)=>a.time-b.time);
+  [...pend].forEach(id=>{ if(deleted.has(id)) pend.delete(id); }); localStorage.setItem('ng27_pend',JSON.stringify([...pend]));
+  $('thread').innerHTML=list.length?list.map((p,i)=>{
+    const pd=pend.has(p.id);
+    return `<div class="post${pd?' pend':''}"><div class="c"><span class="nm">${esc(p.name||'Аноним')}</span>${p.t==='form'?'<span class="tag">анкета</span>':''} <span class="dt">${fmtDate(p.time)} №${i+1}</span><div class="body">${esc(body(p))}</div></div><button class="del" data-id="${p.id}" ${pd?'disabled':''}>${pd?'ждёт…':'Удалить'}</button></div>`;
+  }).join(''):'<p class="note">Постов нет.</p>';
+}
+async function load(){
+  try{const r=await fetch('../deleted.json?'+Date.now()); if(r.ok) deleted=new Set(await r.json());}catch(_){}
+  try{const r=await fetch('../posts.json?'+Date.now()); if(r.ok) for(const p of await r.json()) add(p.id,p.time,JSON.stringify(p));}catch(_){}
+  try{const r=await fetch(`https://ntfy.sh/${PTOPIC}/json?poll=1&since=all`);
+    for(const l of (await r.text()).split('\n')){ if(!l) continue; const e=JSON.parse(l); if(e.event==='message') add(e.id,e.time,e.message); }}catch(_){}
+  render();
+}
+async function seal(obj){
+  const pub=await crypto.subtle.importKey('jwk',PUB,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+  const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj)));
+  const ek=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',key));
+  return 'v1.'+b64(ek)+'.'+b64(iv)+'.'+b64(ct);
+}
+$('thread').addEventListener('click',async e=>{
+  const b=e.target.closest('.del'); if(!b) return;
+  const p=posts.get(b.dataset.id);
+  if(!confirm('Удалить пост '+(p.name||'Аноним')+'?\n\n'+body(p).slice(0,200))) return;
+  b.disabled=true;
+  try{ const r=await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:await seal({t:'del',ids:[p.id],pw:PW})}); if(!r.ok) throw 0;
+    pend.add(p.id); render();
+  }catch(_){ b.disabled=false; alert('Не отправилось, попробуй ещё раз'); }
+});
+</script>
+</body>
+</html>

@@ -32,7 +32,7 @@ jobs:
           key: st-${{ github.run_id }}
       - name: archive
         run: |
-          git add posts.json
+          git add posts.json deleted.json
           git diff --cached --quiet && exit 0
           git -c user.name=anon -c user.email=anon@example.invalid commit -q -m "."
           git push -q

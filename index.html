@@ -181,6 +181,7 @@ let mine=[]; try{mine=JSON.parse(localStorage.getItem('ng27_mine')||'[]')}catch(
 
 /* ---------- thread ---------- */
 const posts=new Map();
+let deleted=new Set();
 function fmtDate(t){const d=new Date(t*1000);const p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}`;}
 function markup(s){
   return esc(s).split('\n').map(l=>{
@@ -208,7 +209,7 @@ function render(){
   }).join('');
 }
 function add(id,time,msg){
-  if(posts.has(id)) return false;
+  if(posts.has(id)||deleted.has(id)) return false;
   let p; try{p=JSON.parse(msg)}catch(_){return false}
   if(!p||(p.t!=='post'&&p.t!=='form')) return false;
   if(p.t==='post'&&!String(p.text||'').trim()) return false;
@@ -217,6 +218,7 @@ function add(id,time,msg){
   p.id=id; p.time=time; posts.set(id,p); return true;
 }
 async function load(){
+  try{const r=await fetch('deleted.json?'+Date.now()); if(r.ok) deleted=new Set(await r.json());}catch(_){}
   try{const r=await fetch('posts.json?'+Date.now()); if(r.ok) for(const p of await r.json()) add(p.id,p.time,JSON.stringify(p));}catch(_){}
   try{
     const r=await fetch(`https://ntfy.sh/${PTOPIC}/json?poll=1&since=all`);

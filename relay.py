@@ -1,4 +1,4 @@
-import base64, json, os, sys, urllib.parse, urllib.request
+import base64, hashlib, json, os, sys, urllib.parse, urllib.request
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -8,6 +8,7 @@ KEY = serialization.load_pem_private_key(os.environ["PRIV_KEY"].encode(), None)
 TG = os.environ["TG_TOKEN"]
 CHAT = os.environ["TG_CHAT"]
 STATE = "state/state.json"
+ADMIN_HASH = "8e9b669109df89620b94f2387dc53206a82ddc71d658f8f7a2b3a9b417370d3e"
 
 
 def unseal(s):
@@ -56,6 +57,7 @@ os.makedirs("state", exist_ok=True)
 st = json.load(open(STATE, encoding="utf-8")) if os.path.exists(STATE) else {"since": "all", "answers": {}}
 url = f"https://ntfy.sh/{TOPIC}/json?poll=1&since={st['since']}"
 new = []
+dels = []
 with urllib.request.urlopen(url, timeout=60) as r:
     for line in r.read().decode().splitlines():
         ev = json.loads(line)
@@ -64,6 +66,12 @@ with urllib.request.urlopen(url, timeout=60) as r:
         st["since"] = ev["id"]
         try:
             d = unseal(ev.get("message", ""))
+            if d.get("t") == "del":
+                if hashlib.sha256(str(d.get("pw", "")).encode()).hexdigest() == ADMIN_HASH:
+                    dels += [str(i) for i in d.get("ids", [])][:50]
+                else:
+                    print("bad admin pw", ev["id"])
+                continue
             d["name"] = str(d["name"])[:40]
         except Exception as e:
             print("skip junk", ev["id"], e)
@@ -76,11 +84,20 @@ with urllib.request.urlopen(url, timeout=60) as r:
         st["answers"][key] = d
         new.append((d, upd))
 
+deleted = json.load(open("deleted.json", encoding="utf-8")) if os.path.exists("deleted.json") else []
+fresh = [i for i in dict.fromkeys(dels) if i not in deleted]
+deleted += fresh
+json.dump(deleted, open("deleted.json", "w", encoding="utf-8"))
+
 # public thread topic -> posts.json archive + forward to TG
 PTOPIC = os.environ.get("PTOPIC")
 if PTOPIC:
     arch = json.load(open("posts.json", encoding="utf-8")) if os.path.exists("posts.json") else []
-    seen = {p["id"] for p in arch}
+    gone = [p for p in arch if p["id"] in deleted]
+    for p in gone:
+        tg(f"🗑 Удалён пост {p.get('name')}: " + (p.get("text") or "анкета")[:200])
+    arch = [p for p in arch if p["id"] not in deleted]
+    seen = {p["id"] for p in arch} | set(deleted)
     url = f"https://ntfy.sh/{PTOPIC}/json?poll=1&since={st.get('since_pub', 'all')}"
     with urllib.request.urlopen(url, timeout=60) as r:
         for line in r.read().decode().splitlines():
